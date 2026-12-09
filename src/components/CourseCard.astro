@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ui } from '../i18n/ui';
+import { type Lang } from '../lib/content';
+import Tx from './Tx.astro';
+interface Props { c: CollectionEntry<'courses'>; lang: Lang; }
+const { c, lang } = Astro.props;
+const d = c.data;
+---
+<article class="card course">
+  <h3>{d.title}</h3>
+  <p class="mono">{d.institution} · {d.year}</p>
+  <p><Tx f={d.takeaway} lang={lang} /></p>
+  {d.certificateUrl && <p><a href={d.certificateUrl} rel="noopener">{ui[lang].certificate}<span aria-hidden="true"> ↗</span></a></p>}
+</article>

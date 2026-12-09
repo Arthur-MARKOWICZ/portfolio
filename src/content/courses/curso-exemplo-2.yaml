@@ -1,0 +1,8 @@
+# EXEMPLO editável: substitua por um curso real.
+title: Curso de exemplo - Spring Boot na prática
+institution: Instituição de exemplo
+year: 2025
+featured: true
+takeaway:
+  pt: Exemplo - estrutura de camadas e testes de integração.
+  en: Example - layered structure and integration tests.

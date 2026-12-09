@@ -1,0 +1,9 @@
+# EXEMPLO editável: substitua por um curso real.
+title: Curso de exemplo - Fundamentos de Go
+institution: Instituição de exemplo
+year: 2026
+featured: true
+takeaway:
+  pt: Exemplo - concorrência com goroutines e canais em problemas pequenos.
+  en: Example - concurrency with goroutines and channels on small problems.
+certificateUrl: https://example.com/certificado-exemplo

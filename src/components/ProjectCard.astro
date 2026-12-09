@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { type Lang } from '../lib/content';
+import Tx from './Tx.astro';
+interface Props { p: CollectionEntry<'projects'>; lang: Lang; }
+const { p, lang } = Astro.props;
+const d = p.data;
+const hasPage = d.kind !== 'infra';
+---
+<article class="card project" data-kind={d.kind}>
+  <h3>{hasPage ? <a href={`/${lang}/projetos/${p.id}/`}>{d.name}</a> : d.name}</h3>
+  {d.status && <span class="badge"><Tx f={d.status} lang={lang} /></span>}
+  <p><Tx f={d.tagline} lang={lang} /></p>
+  <p class="mono">{d.stack.join(' · ')}</p>
+</article>

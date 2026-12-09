@@ -1,0 +1,13 @@
+# EXEMPLO editável: substitua por um livro real.
+order: 1
+title: Livro de exemplo 1
+author: Autor de exemplo
+cover:
+  src: /img/placeholder.svg
+  alt: { pt: Capa de exemplo do livro 1, en: Example cover of book 1 }
+takeaway:
+  pt: Exemplo - uma frase sobre o que levei do livro 1.
+  en: Example - a takeaway in English for book 1.
+review:
+  pt: Exemplo de resenha longa opcional. Aqui entra um texto de alguns parágrafos sobre o livro, escrito em serifa.
+  en: Example of an optional long review. A few paragraphs about the book go here, set in serif.
