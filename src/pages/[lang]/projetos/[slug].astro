@@ -1,0 +1,60 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Tx from '../../../components/Tx.astro';
+import { ui } from '../../../i18n/ui';
+import { langs, getProjects, withPage, loc, type Lang } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const ps = withPage(await getProjects());
+  return langs.flatMap((lang) =>
+    ps.map((p, i) => ({
+      params: { lang, slug: p.id },
+      props: { p, prev: ps[(i - 1 + ps.length) % ps.length]!, next: ps[(i + 1) % ps.length]! },
+    })),
+  );
+}
+const lang = Astro.params.lang as Lang;
+const { p, prev, next } = Astro.props;
+const t = ui[lang];
+const d = p.data;
+const isPublic = d.visibility === 'public';
+const cols = [
+  ['problem', d.problem], ['decision', d.decision], ['result', d.result],
+] as const;
+---
+<Base lang={lang} path={`projetos/${p.id}`} title={t.projTitle(d.name)} description={loc(d.tagline, lang).text}>
+  <article>
+    <h1>{d.name}</h1>
+    <p class="meta">
+      {d.status && <span class="badge"><Tx f={d.status} lang={lang} /></span>}
+      <span class="mono">{d.year} · {d.stack.join(' · ')}</span>
+    </p>
+    {isPublic && (d.liveUrl || d.repoUrl) && (
+      <ul class="links">
+        {d.liveUrl && <li><a class="btn" href={d.liveUrl} rel="noopener">{t.live}<span aria-hidden="true"> ↗</span></a></li>}
+        {d.repoUrl && <li><a href={d.repoUrl} rel="noopener">{t.repo}<span aria-hidden="true"> ↗</span></a></li>}
+      </ul>
+    )}
+    <div class="flow">
+      {cols.map(([k, f]) => f && (
+        <section aria-labelledby={`h-${k}`}>
+          <h2 id={`h-${k}`}>{t[k]}</h2>
+          <p><Tx f={f} lang={lang} /></p>
+        </section>
+      ))}
+    </div>
+    {d.screenshots.length > 0 && (
+      <section aria-labelledby="h-shots">
+        <h2 id="h-shots">{t.screenshots}</h2>
+        <div class="grid two">
+          {d.screenshots.map((s) => <img src={s.src} alt={s.alt[lang] ?? s.alt.pt} width="640" height="400" loading="lazy" />)}
+        </div>
+      </section>
+    )}
+    <nav class="pager" aria-label={t.allProjects}>
+      <a rel="prev" href={`/${lang}/projetos/${prev.id}/`}>← {t.prev}: {prev.data.name}</a>
+      <a href={`/${lang}/#projetos`}>{t.allProjects}</a>
+      <a rel="next" href={`/${lang}/projetos/${next.id}/`}>{t.next}: {next.data.name} →</a>
+    </nav>
+  </article>
+</Base>

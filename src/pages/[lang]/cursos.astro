@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import CourseCard from '../../components/CourseCard.astro';
+import Tx from '../../components/Tx.astro';
+import { ui } from '../../i18n/ui';
+import { langs, getCourses, type Lang } from '../../lib/content';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const all = await getCourses();
+const featured = all.filter((c) => c.data.featured).slice(0, 3);
+---
+<Base lang={lang} path="cursos" title={`${t.coursesTitle} | Arthur Markowicz Lopes`} description={t.coursesDesc}>
+  <h1>{t.coursesTitle}</h1>
+  <h2>{t.coursesHighlights}</h2>
+  <div class="grid three">{featured.map((c) => <CourseCard c={c} lang={lang} />)}</div>
+  <h2>{t.coursesAll}</h2>
+  <ul class="compact">
+    {all.map((c) => (
+      <li>
+        <strong>{c.data.title}</strong>
+        <span class="mono">{c.data.institution} · {c.data.year}</span>
+        <span><Tx f={c.data.takeaway} lang={lang} /></span>
+        {c.data.certificateUrl && <a href={c.data.certificateUrl} rel="noopener">{t.certificate}</a>}
+      </li>
+    ))}
+  </ul>
+  <p><a href={`/${lang}/#cursos`}>{t.home}</a></p>
+</Base>

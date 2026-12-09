@@ -1,0 +1,27 @@
+{
+  "name": "portfolio",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "playwright test",
+    "test:build": "node --test tests/build-validation.test.mjs",
+    "test:all": "npm run check && npm run test:build && npm test"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "@fontsource/schibsted-grotesk": "5.3.1",
+    "@fontsource/source-serif-4": "5.3.2",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "typescript": "5.9.3"
+  }
+}

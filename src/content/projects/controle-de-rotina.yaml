@@ -1,0 +1,23 @@
+# EXEMPLO editável: texto de exemplo baseado no repositório; revise antes de publicar.
+order: 1
+visibility: public
+name: Controle de Rotina
+tagline:
+  pt: Aplicativo para organizar hábitos e tarefas do dia a dia.
+  en: App to organize daily habits and tasks.
+status: { pt: no ar, en: live }
+year: 2026
+stack: [Java, Spring Boot, PostgreSQL]
+repoUrl: https://github.com/Arthur-MARKOWICZ/Controle_de_Rotina
+problem:
+  pt: Exemplo - acompanhar a rotina em planilhas e anotações soltas era trabalhoso e fácil de abandonar.
+  en: Example - tracking a routine in spreadsheets and loose notes was tedious and easy to abandon.
+decision:
+  pt: Exemplo - API REST simples com regras de negócio isoladas e persistência relacional.
+  en: Example - a simple REST API with isolated business rules and relational persistence.
+result:
+  pt: Exemplo - uso diário próprio e base para evoluir com novas telas.
+  en: Example - daily personal use and a base to grow with new screens.
+screenshots:
+  - src: /img/placeholder.svg
+    alt: { pt: Captura de tela de exemplo do Controle de Rotina, en: Example screenshot of Controle de Rotina }

@@ -1,0 +1,7 @@
+---
+import { loc, type Lang } from '../lib/content';
+interface Props { f: { pt: string; en?: string | undefined }; lang: Lang; }
+const { f, lang } = Astro.props;
+const { text, lang: l } = loc(f, lang);
+---
+{l === lang ? text : <span lang={l}>{text}</span>}

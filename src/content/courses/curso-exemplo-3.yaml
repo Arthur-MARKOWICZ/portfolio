@@ -1,0 +1,8 @@
+# EXEMPLO editável: substitua por um curso real.
+title: Curso de exemplo - Docker e Nginx
+institution: Instituição de exemplo
+year: 2025
+featured: true
+takeaway:
+  pt: Exemplo - containers, proxy reverso e TLS em um servidor próprio.
+  en: Example - containers, reverse proxy and TLS on a self-managed server.
