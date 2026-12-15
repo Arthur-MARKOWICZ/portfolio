@@ -16,11 +16,19 @@ test.describe('home com JavaScript', () => {
     await expect(page.locator('#projetos')).toBeHidden();
   });
 
-  test('"ver todos" leva à página de cursos', async ({ page }) => {
-    await page.goto('/pt/#cursos');
-    await page.getByRole('link', { name: 'Ver todos os cursos' }).click();
-    await expect(page).toHaveURL('/pt/cursos/');
+  test('cursos e livros vazios mostram estado vazio, sem "ver todos"', async ({ page }) => {
+    for (const [lang, msg] of [['pt', 'Em breve.'], ['en', 'Coming soon.']] as const) {
+      for (const id of ['livros', 'cursos']) {
+        await page.goto(`/${lang}/#${id}`);
+        await expect(page.locator(`#${id}`)).toBeVisible();
+        await expect(page.locator(`#${id}`).getByText(msg)).toBeVisible();
+      }
+      await expect(page.getByRole('link', { name: /Ver todos os cursos|See all courses/ })).toHaveCount(0);
+    }
+    await page.goto('/pt/cursos/');
     await expect(page.getByRole('heading', { level: 1, name: 'Cursos' })).toBeVisible();
+    await expect(page.getByText('Em breve.')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2 })).toHaveCount(0);
   });
 });
 
@@ -42,7 +50,7 @@ test.describe('home sem JavaScript', () => {
 test.describe('páginas de projeto', () => {
   test('projeto com login não tem link morto nem link externo', async ({ page }) => {
     await page.goto('/pt/projetos/controle-de-gastos/');
-    await expect(page.getByText('Exemplo - faltava')).toBeVisible();
+    await expect(page.getByText('Saber quanto da renda')).toBeVisible();
     await expect(page.getByRole('img').first()).toBeVisible();
     await expect(page.locator('main a[href^="http"]')).toHaveCount(0);
     await expect(page.getByRole('link', { name: /Ver ao vivo|Repositório/ })).toHaveCount(0);
@@ -56,7 +64,7 @@ test.describe('páginas de projeto', () => {
   test('anterior/próximo navegam', async ({ page }) => {
     await page.goto('/pt/projetos/controle-de-rotina/');
     await page.getByRole('link', { name: /Próximo/ }).click();
-    await expect(page).toHaveURL('/pt/projetos/controle-de-gastos/');
+    await expect(page).toHaveURL('/pt/projetos/controle-de-horas/');
     await page.getByRole('link', { name: /Anterior/ }).click();
     await expect(page).toHaveURL('/pt/projetos/controle-de-rotina/');
   });

@@ -1,6 +1,5 @@
 import type { Lang } from '../lib/content';
 
-// EXEMPLO editável: substitua pelos dados reais antes de publicar.
 export const site = {
   name: 'Arthur Markowicz Lopes',
   github: 'https://github.com/Arthur-MARKOWICZ',
@@ -20,7 +19,7 @@ export const ui = {
     tabs: { projetos: 'Projetos', livros: 'Livros', cursos: 'Cursos', sobre: 'Sobre' },
     tabsLabel: 'Seções da página inicial', navLabel: 'Principal', langLabel: 'Idioma',
     cv: 'Currículo (PDF)', github: 'GitHub', linkedin: 'LinkedIn', email: 'E-mail',
-    contact: 'Contato', example: 'Conteúdo de exemplo',
+    contact: 'Contato',
     live: 'Ver ao vivo', repo: 'Repositório', stack: 'Stack',
     problem: 'Problema', decision: 'Decisão', result: 'Resultado', screenshots: 'Screenshots',
     prev: 'Anterior', next: 'Próximo', allProjects: 'Todos os projetos',
@@ -28,7 +27,7 @@ export const ui = {
     coursesTitle: 'Cursos', coursesHighlights: 'Destaques', coursesAll: 'Lista completa',
     booksIntro: 'O que li e o que levei', review: 'Resenha',
     aboutTitle: 'Sobre', aboutAlt: 'Foto de Arthur Markowicz Lopes', about: 'Sou estudante de Engenharia de Software na PUC-PR e desenvolvedor full-stack com raiz no back-end. Na Furk.Tech, mantenho e evoluo o sistema principal da empresa. Fora do trabalho, construo e publico meus próprios projetos: APIs em Java e Spring Boot, interfaces em React e serviços em Go, com Docker, PostgreSQL e deploy em uma VPS que eu mesmo administro. Levo segurança a sério, como no login com MFA por TOTP que implementei no meu controle de gastos. Busco uma vaga júnior para aprender com um time e contribuir em produtos reais.',
-    noLink: 'Sem link público',
+    noLink: 'Sem link público', empty: 'Em breve.',
     projTitle: (n: string) => `${n} | ${site.name}`,
   },
   en: {
@@ -40,7 +39,7 @@ export const ui = {
     tabs: { projetos: 'Projects', livros: 'Books', cursos: 'Courses', sobre: 'About' },
     tabsLabel: 'Home page sections', navLabel: 'Main', langLabel: 'Language',
     cv: 'Résumé (PDF)', github: 'GitHub', linkedin: 'LinkedIn', email: 'Email',
-    contact: 'Contact', example: 'Example content',
+    contact: 'Contact',
     live: 'View live', repo: 'Repository', stack: 'Stack',
     problem: 'Problem', decision: 'Decision', result: 'Result', screenshots: 'Screenshots',
     prev: 'Previous', next: 'Next', allProjects: 'All projects',
@@ -48,7 +47,7 @@ export const ui = {
     coursesTitle: 'Courses', coursesHighlights: 'Highlights', coursesAll: 'Full list',
     booksIntro: 'What I read and what I took from it', review: 'Review',
     aboutTitle: 'About', aboutAlt: 'Photo of Arthur Markowicz Lopes', about: 'I am a Software Engineering student at PUC-PR and a full-stack developer with a back-end core. At Furk.Tech, I maintain and evolve the company\'s main system. Outside work, I build and ship my own projects: APIs in Java and Spring Boot, React interfaces and services in Go, with Docker, PostgreSQL and deploys to a VPS I run myself. I take security seriously, like the TOTP-based MFA login I built for my expense tracker. I am looking for a junior role to learn from a team and contribute to real products.',
-    noLink: 'No public link',
+    noLink: 'No public link', empty: 'Coming soon.',
     projTitle: (n: string) => `${n} | ${site.name}`,
   },
 } satisfies Record<Lang, unknown>;

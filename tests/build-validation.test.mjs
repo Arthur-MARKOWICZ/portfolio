@@ -23,7 +23,7 @@ function build(mutate) {
 
 const proj = (dir, name) => join(dir, 'src/content/projects', name);
 
-test('build do conteúdo de exemplo passa', () => {
+test('build do conteúdo real passa', () => {
   assert.equal(build(() => {}).ok, true);
 });
 
@@ -39,17 +39,14 @@ test('projeto sem visibilidade falha', () => {
 
 test('sexto projeto falha', () => {
   const r = build((d) => {
-    for (let i = 4; i <= 6; i++)
-      cpSync(proj(d, 'controle-de-rotina.yaml'), proj(d, `extra-${i}.yaml`));
+    cpSync(proj(d, 'controle-de-rotina.yaml'), proj(d, 'extra-6.yaml'));
   });
   assert.equal(r.ok, false);
   assert.match(r.out, /Limite de 5 projetos/);
 });
 
 test('cinco projetos passam', () => {
-  const r = build((d) => {
-    for (let i = 4; i <= 5; i++) cpSync(proj(d, 'controle-de-rotina.yaml'), proj(d, `extra-${i}.yaml`));
-  });
+  const r = build(() => {}); // o conteúdo real já tem exatamente 5 projetos
   assert.equal(r.ok, true, r.out);
 });
 

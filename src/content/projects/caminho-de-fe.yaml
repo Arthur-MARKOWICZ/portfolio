@@ -1,0 +1,27 @@
+order: 4
+visibility: public
+name: Caminhos da Fé
+tagline:
+  pt: Plataforma de estudo da fé católica com trilhas de lições, glossário e linha do tempo.
+  en: Catholic faith study platform with lesson tracks, a glossary and a timeline.
+status: { pt: no ar, en: live }
+year: 2026
+stack: [Go, React, TypeScript, PostgreSQL, Kotlin]
+repoUrl: https://github.com/Arthur-MARKOWICZ/Caminho_de_Fe
+liveUrl: https://caminho-de-fe.arthurmlopes.systems
+problem:
+  pt: Estudar a fé de forma contínua pede lições em ordem, revisão do que foi aprendido e material de consulta num só lugar.
+  en: Studying the faith consistently calls for ordered lessons, review of what was learned and reference material in one place.
+decision:
+  pt: O conteúdo editorial é escrito em arquivos (catálogo, lições em Markdown e quizzes em YAML) e carregado no PostgreSQL por um comando de seed. Uma API em Go serve o conteúdo e o progresso de cada aprendiz (conclusões, quizzes, favoritos e XP) para uma SPA em React e TypeScript. Um app Android em Kotlin espelha a versão web.
+  en: Editorial content is written as files (catalog, Markdown lessons and YAML quizzes) and loaded into PostgreSQL by a seed command. A Go API serves the content and each learner's progress (completions, quizzes, favorites and XP) to a React and TypeScript SPA. A Kotlin Android app mirrors the web version.
+result:
+  pt: No ar com trilhas, biblioteca, glossário, linha do tempo, orações e revisão, abertos para leitura sem conta.
+  en: Live with tracks, a library, a glossary, a timeline, prayers and review, open to read without an account.
+screenshots:
+  - src: /img/projetos/caminho-de-fe/inicio.png
+    alt: { pt: Página inicial com a lista de trilhas de estudo, en: Home page with the list of study tracks }
+  - src: /img/projetos/caminho-de-fe/trilha.png
+    alt: { pt: Trilha Introdução ao Catolicismo com módulos e progresso, en: Introduction to Catholicism track with modules and progress }
+  - src: /img/projetos/caminho-de-fe/linha-do-tempo.png
+    alt: { pt: Linha do tempo da história da Igreja por século, en: Timeline of Church history by century }

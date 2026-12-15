@@ -1,5 +1,5 @@
-# EXEMPLO editável: card sem link, sem endereço, porta ou configuração.
-order: 3
+# Card sem link, sem endereço, porta ou configuração.
+order: 5
 kind: infra
 visibility: private
 name: Infraestrutura da VPS
