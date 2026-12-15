@@ -6,25 +6,27 @@ O site é estático: o GitHub Actions valida (`.github/workflows/deploy.yml`) e,
 
 Exemplo para Debian/Ubuntu, como root ou com `sudo`. O registro DNS A de `portfolio.arthurmlopes.systems` deve apontar para o IP da VPS antes de rodar o certbot.
 
+> Em uma VPS que já hospeda outros sites (o caso real), não crie/reuse o usuário `deploy` (pode ter grupo `docker`): use `portfolio-deploy`, coloque o site em `/etc/nginx/sites-enabled/portfolio.conf` e emita o certificado com o webroot `/var/www/html` já usado pelo certbot da máquina.
+
 ```bash
 apt install nginx certbot
-install -d -o deploy -g deploy /var/www/portfolio   # após criar o usuário (passo 2)
+install -d -o portfolio-deploy -g portfolio-deploy /var/www/portfolio   # após criar o usuário (passo 2)
 ```
 
 Instale a config do site e emita o certificado em modo `webroot`, para que a renovação automática funcione com o Nginx no ar. Como a config final referencia um certificado que ainda não existe, a primeira emissão usa um bloco HTTP temporário:
 
 ```bash
-mkdir -p /var/www/certbot
+mkdir -p /var/www/html
 rm -f /etc/nginx/sites-enabled/default      # evita conflito com o site padrão
 cat > /etc/nginx/conf.d/portfolio.conf <<'CONF'
 server {
     listen 80;
     server_name portfolio.arthurmlopes.systems;
-    location /.well-known/acme-challenge/ { root /var/www/certbot; }
+    location /.well-known/acme-challenge/ { root /var/www/html; }
 }
 CONF
 nginx -t && systemctl restart nginx
-certbot certonly --webroot -w /var/www/certbot -d portfolio.arthurmlopes.systems
+certbot certonly --webroot -w /var/www/html -d portfolio.arthurmlopes.systems
 cp portfolio.conf /etc/nginx/conf.d/portfolio.conf   # config final do repositório
 nginx -t && systemctl reload nginx
 ```
@@ -36,11 +38,11 @@ O certbot instala um timer de renovação que reutiliza o modo `webroot` (a conf
 Crie um usuário sem shell interativo livre e uma chave **dedicada** ao deploy (nunca reuse a sua):
 
 ```bash
-adduser --disabled-password --gecos "" deploy
+adduser --disabled-password --gecos "" portfolio-deploy
 ssh-keygen -t ed25519 -f deploy_key -N "" -C "github-deploy"   # na sua máquina
 ```
 
-Em `/home/deploy/.ssh/authorized_keys`, restrinja a chave a `rsync` dentro do diretório do site (`rrsync` vem com o pacote `rsync`; o caminho pode ser `/usr/bin/rrsync` ou `/usr/share/doc/rsync/scripts/rrsync`):
+Em `/home/portfolio-deploy/.ssh/authorized_keys`, restrinja a chave a `rsync` dentro do diretório do site (`rrsync` vem com o pacote `rsync`; o caminho pode ser `/usr/bin/rrsync` ou `/usr/share/doc/rsync/scripts/rrsync`):
 
 ```
 restrict,command="/usr/bin/rrsync /var/www/portfolio" ssh-ed25519 AAAA... github-deploy
@@ -59,7 +61,7 @@ Em Settings > Secrets and variables > Actions, crie:
 | `DEPLOY_SSH_KEY` | conteúdo da chave privada `deploy_key` |
 | `DEPLOY_KNOWN_HOSTS` | saída de `ssh-keyscan -t ed25519 portfolio.arthurmlopes.systems` (confira a impressão digital com a da VPS) |
 | `DEPLOY_HOST` | `portfolio.arthurmlopes.systems` |
-| `DEPLOY_USER` | `deploy` |
+| `DEPLOY_USER` | `portfolio-deploy` |
 | `DEPLOY_PATH` | `.` com `rrsync`; sem `rrsync`, `/var/www/portfolio` |
 
 Atenção: o `rsync --delete` apaga tudo que não está em `dist/` dentro do destino. O diretório deve ser exclusivo do site.
@@ -68,8 +70,8 @@ Atenção: o `rsync --delete` apaga tudo que não está em `dist/` dentro do des
 
 ```bash
 npm ci && npm run build
-rsync -az --delete --dry-run -e "ssh -i deploy_key" dist/ deploy@portfolio.arthurmlopes.systems:./   # confira a lista
-rsync -az --delete -e "ssh -i deploy_key" dist/ deploy@portfolio.arthurmlopes.systems:./
+rsync -az --delete --dry-run -e "ssh -i deploy_key" dist/ portfolio-deploy@portfolio.arthurmlopes.systems:./   # confira a lista
+rsync -az --delete -e "ssh -i deploy_key" dist/ portfolio-deploy@portfolio.arthurmlopes.systems:./
 ```
 
 Valide em `https://portfolio.arthurmlopes.systems`: certificado, HTTP -> HTTPS, redirect de `/` e ausência de cookie:
