@@ -1,0 +1,23 @@
+# EXEMPLO editável: texto de exemplo baseado no repositório; revise antes de publicar.
+# Visibilidade "login": só descrição e screenshots, sem links.
+order: 2
+visibility: login
+name: Controle de Gastos
+tagline:
+  pt: Aplicação para registrar e categorizar despesas pessoais.
+  en: Application to record and categorize personal expenses.
+status: { pt: com login, en: login required }
+year: 2026
+stack: [Java, Spring Boot, Docker]
+problem:
+  pt: Exemplo - faltava uma visão simples de para onde o dinheiro do mês estava indo.
+  en: Example - there was no simple view of where the month's money was going.
+decision:
+  pt: Exemplo - lançamentos por categoria, com valores em BigDecimal e acesso protegido por login.
+  en: Example - entries by category, with BigDecimal amounts and login-protected access.
+result:
+  pt: Exemplo - fechamento mensal em poucos cliques.
+  en: Example - monthly closing in a few clicks.
+screenshots:
+  - src: /img/placeholder.svg
+    alt: { pt: Captura de tela de exemplo do Controle de Gastos, en: Example screenshot of Controle de Gastos }

@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CourseCard from '../../components/CourseCard.astro';
+import BookCard from '../../components/BookCard.astro';
+import { ui, site } from '../../i18n/ui';
+import { langs, getProjects, getCourses, getBooks, type Lang } from '../../lib/content';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const projects = await getProjects();
+const courses = (await getCourses()).filter((c) => c.data.featured).slice(0, 3);
+const books = await getBooks();
+const tabs = ['projetos', 'livros', 'cursos', 'sobre'] as const;
+---
+<Base lang={lang} path="" title={site.name} description={t.siteDesc}>
+  <section class="hero" aria-labelledby="nome">
+    <h1 id="nome">{site.name}</h1>
+    <p class="lead">{t.tagline}</p>
+    <ul class="links" aria-label={t.contact}>
+      <li><a class="btn" href={site.cv} download>{t.cv}</a></li>
+      <li><a href={site.github} rel="me noopener">{t.github}</a></li>
+      <li><a href={site.linkedin} rel="me noopener">{t.linkedin}</a></li>
+      <li><a href={`mailto:${site.email}`}>{t.email}</a></li>
+    </ul>
+  </section>
+
+  <div id="tabs" data-active="projetos">
+    <nav class="tabs" aria-label={t.tabsLabel}>
+      {tabs.map((id) => <a href={`#${id}`} data-tab={id}>{t.tabs[id]}</a>)}
+    </nav>
+
+    <section id="projetos" class="panel" aria-labelledby="h-projetos">
+      <h2 id="h-projetos">{t.tabs.projetos}</h2>
+      <div class="grid">{projects.map((p) => <ProjectCard p={p} lang={lang} />)}</div>
+    </section>
+
+    <section id="livros" class="panel" aria-labelledby="h-livros">
+      <h2 id="h-livros">{t.tabs.livros}</h2>
+      <p class="muted">{t.booksIntro}</p>
+      <div class="grid two">{books.map((b) => <BookCard b={b} lang={lang} />)}</div>
+    </section>
+
+    <section id="cursos" class="panel" aria-labelledby="h-cursos">
+      <h2 id="h-cursos">{t.tabs.cursos}</h2>
+      <div class="grid three">{courses.map((c) => <CourseCard c={c} lang={lang} />)}</div>
+      <p><a href={`/${lang}/cursos/`}>{t.seeAll}</a></p>
+    </section>
+
+    <section id="sobre" class="panel" aria-labelledby="h-sobre">
+      <h2 id="h-sobre">{t.aboutTitle}</h2>
+      <p>{t.about}</p>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var root = document.getElementById('tabs');
+      var ids = ['projetos', 'livros', 'cursos', 'sobre'];
+      function sync() {
+        var id = location.hash.slice(1);
+        if (ids.indexOf(id) < 0) id = 'projetos';
+        root.dataset.active = id;
+        root.querySelectorAll('[data-tab]').forEach(function (a) {
+          if (a.dataset.tab === id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      }
+      addEventListener('hashchange', sync);
+      sync();
+    })();
+  </script>
+</Base>

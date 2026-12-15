@@ -1,0 +1,11 @@
+# EXEMPLO editável: substitua por um livro real.
+# Sem texto em inglês de propósito: em /en/ aparece o texto em PT (fallback).
+order: 3
+title: Livro de exemplo 3
+author: Autor de exemplo
+cover:
+  src: /img/placeholder.svg
+  alt: { pt: Capa de exemplo do livro 3, en: Example cover of book 3 }
+takeaway:
+  pt: Exemplo - uma frase sobre o que levei do livro 3.
+

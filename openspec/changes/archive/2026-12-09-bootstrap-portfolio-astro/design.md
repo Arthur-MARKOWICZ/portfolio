@@ -24,6 +24,7 @@ Veja `proposal.md` para a motivação. O repositório local não tem código nem
 - **Redirect da raiz no Nginx** por `Accept-Language` (`map` + `return 302`), porque o site é estático e não há servidor de aplicação. Alternativa: redirect em JS, que falha sem JavaScript e prejudica SEO.
 - **Abas da home como seções com âncora**, com JS mínimo só para alternar. Sem JS, viram sequência de seções.
 - **CSS puro com variáveis** (tokens de `SPEC-estrutura-telas.md`), sem Tailwind. Fontes via `@fontsource`, hospedadas no próprio site.
+- **Imagem OG única na v1.** Todas as páginas usam `/og.png` como imagem de preview padrão; título e descrição são próprios por página. Imagem por página fica para uma change futura.
 - **(Change seguinte) Analytics: Umami na VPS** em Docker, atrás de Nginx, no subdomínio `stats.arthurmlopes.systems`. Alternativa: Plausible, mais pesado de operar.
 - **Deploy**: GitHub Actions faz `astro build` e `rsync` do `dist/` para `/srv/portfolio/` na VPS, reaproveitando o padrão e os secrets do `vps-infra`. O vhost Nginx do portfólio fica versionado em `vps-infra/nginx/`, pois ali vive a infra compartilhada.
 - **Repositório público novo** (decidido), com código e conteúdo. O currículo PDF só traz informação já pública.

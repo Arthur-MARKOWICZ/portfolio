@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { type Lang } from '../lib/content';
+import Tx from './Tx.astro';
+import { ui } from '../i18n/ui';
+interface Props { b: CollectionEntry<'books'>; lang: Lang; }
+const { b, lang } = Astro.props;
+const d = b.data;
+const alt = d.cover.alt[lang] ?? d.cover.alt.pt;
+---
+<article class="card book">
+  <img src={d.cover.src} alt={alt} width="64" height="96" loading="lazy" />
+  <div>
+    <h3>{d.title}</h3>
+    <p class="mono">{d.author}</p>
+    <p class="serif"><Tx f={d.takeaway} lang={lang} /></p>
+    {d.review && (
+      <details>
+        <summary>{ui[lang].review}</summary>
+        <p class="serif"><Tx f={d.review} lang={lang} /></p>
+      </details>
+    )}
+  </div>
+</article>

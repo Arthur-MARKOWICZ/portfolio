@@ -1,0 +1,10 @@
+# EXEMPLO editável: substitua por um livro real.
+order: 2
+title: Livro de exemplo 2
+author: Autor de exemplo
+cover:
+  src: /img/placeholder.svg
+  alt: { pt: Capa de exemplo do livro 2, en: Example cover of book 2 }
+takeaway:
+  pt: Exemplo - uma frase sobre o que levei do livro 2.
+  en: Example - a takeaway in English for book 2.

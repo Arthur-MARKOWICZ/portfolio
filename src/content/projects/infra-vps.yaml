@@ -1,0 +1,11 @@
+# EXEMPLO editável: card sem link, sem endereço, porta ou configuração.
+order: 3
+kind: infra
+visibility: private
+name: Infraestrutura da VPS
+tagline:
+  pt: Servidor próprio com containers, proxy reverso, TLS e deploy automatizado.
+  en: Self-managed server with containers, reverse proxy, TLS and automated deploys.
+status: { pt: repositório privado, en: private repository }
+year: 2026
+stack: [Linux, Docker Compose, Nginx, GitHub Actions]
