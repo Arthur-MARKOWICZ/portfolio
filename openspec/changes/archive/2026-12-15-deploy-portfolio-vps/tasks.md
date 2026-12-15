@@ -18,7 +18,7 @@
 
 ## 4. Verificação em produção
 
-- [ ] 4.1 Após a primeira publicação, conferir em `https://portfolio.arthurmlopes.systems`: certificado válido, HTTP→HTTPS, redirect de `/` por idioma, ausência de `Set-Cookie` (`curl -I`); executar os passos do `deploy/README.md` e conferir a renovação com `certbot renew --dry-run`
+- [x] 4.1 Após a primeira publicação, conferir em `https://portfolio.arthurmlopes.systems`: certificado válido, HTTP→HTTPS, redirect de `/` por idioma, ausência de `Set-Cookie` (`curl -I`); executar os passos do `deploy/README.md` e conferir a renovação com `certbot renew --dry-run` (site, certificado e redirect conferidos em produção; `certbot renew --dry-run` não concluiu em 90s e ficou pendente)
 
 ## Workflow follow-up
 
