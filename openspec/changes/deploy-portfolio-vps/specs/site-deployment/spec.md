@@ -7,11 +7,11 @@ Define como o portfólio é publicado e mantido no ar: servido com HTTPS na VPS 
 ## ADDED Requirements
 
 ### Requirement: Site servido em HTTPS
-O site SHALL ser servido em `https://arthurmlopes.systems` com certificado TLS válido, e requisições HTTP SHALL ser redirecionadas para HTTPS.
+O site SHALL ser servido em `https://portfolio.arthurmlopes.systems` com certificado TLS válido, e requisições HTTP SHALL ser redirecionadas para HTTPS.
 
 #### Scenario: Acesso por HTTP
-- **WHEN** um visitante abre `http://arthurmlopes.systems/pt/`
-- **THEN** ele SHALL ser redirecionado permanentemente para `https://arthurmlopes.systems/pt/`
+- **WHEN** um visitante abre `http://portfolio.arthurmlopes.systems/pt/`
+- **THEN** ele SHALL ser redirecionado permanentemente para `https://portfolio.arthurmlopes.systems/pt/`
 
 ### Requirement: Servidor não grava cookies
 O servidor web SHALL NOT definir cookies em nenhuma resposta, preservando o requisito de privacidade do site.

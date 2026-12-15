@@ -30,7 +30,7 @@ Imagens ficam em `public/img/`. Erros de esquema derrubam o build indicando arqu
 
 ## Deploy
 
-Nginx na VPS serve `dist/` em `https://arthurmlopes.systems`, com redirect de `/` para `/pt/` ou `/en/` pelo `Accept-Language` (PT como fallback). O workflow `.github/workflows/deploy.yml` valida PRs e `main` e publica por `rsync` na `main`. Config e passo a passo em `deploy/` (`deploy/README.md`); `deploy/test-nginx.sh` testa a config com Docker. `src/pages/index.astro` fica como fallback estático (ex.: `npm run preview`).
+Nginx na VPS serve `dist/` em `https://portfolio.arthurmlopes.systems`, com redirect de `/` para `/pt/` ou `/en/` pelo `Accept-Language` (PT como fallback). O workflow `.github/workflows/deploy.yml` valida PRs e `main` e publica por `rsync` na `main`. Config e passo a passo em `deploy/` (`deploy/README.md`); `deploy/test-nginx.sh` testa a config com Docker. `src/pages/index.astro` fica como fallback estático (ex.: `npm run preview`).
 
 ## Fora do escopo desta base
 

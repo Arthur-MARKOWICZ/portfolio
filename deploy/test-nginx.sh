@@ -13,7 +13,7 @@ NAME="portfolio-nginx-test-$$"
 trap 'docker rm -f "$NAME" >/dev/null 2>&1 || true; rm -rf "$TMP"' EXIT
 
 # Certificado autoassinado só para o teste, nos caminhos que a config espera.
-D=arthurmlopes.systems
+D=portfolio.arthurmlopes.systems
 openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=$D" \
   -keyout "$TMP/privkey.pem" -out "$TMP/fullchain.pem" 2>/dev/null
 

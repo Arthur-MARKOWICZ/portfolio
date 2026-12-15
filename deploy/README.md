@@ -1,10 +1,10 @@
 # Deploy na VPS
 
-O site é estático: o GitHub Actions valida (`.github/workflows/deploy.yml`) e, na `main`, envia `dist/` por `rsync` para a VPS, onde o Nginx o serve em `https://arthurmlopes.systems`. Nenhuma chave ou senha vai para o repositório; tudo fica em segredos do GitHub.
+O site é estático: o GitHub Actions valida (`.github/workflows/deploy.yml`) e, na `main`, envia `dist/` por `rsync` para a VPS, onde o Nginx o serve em `https://portfolio.arthurmlopes.systems`. Nenhuma chave ou senha vai para o repositório; tudo fica em segredos do GitHub.
 
 ## 1. Provisionar a VPS (uma vez)
 
-Exemplo para Debian/Ubuntu, como root ou com `sudo`. O DNS de `arthurmlopes.systems` deve apontar para a VPS.
+Exemplo para Debian/Ubuntu, como root ou com `sudo`. O registro DNS A de `portfolio.arthurmlopes.systems` deve apontar para o IP da VPS antes de rodar o certbot.
 
 ```bash
 apt install nginx certbot
@@ -19,17 +19,17 @@ rm -f /etc/nginx/sites-enabled/default      # evita conflito com o site padrão
 cat > /etc/nginx/conf.d/portfolio.conf <<'CONF'
 server {
     listen 80;
-    server_name arthurmlopes.systems;
+    server_name portfolio.arthurmlopes.systems;
     location /.well-known/acme-challenge/ { root /var/www/certbot; }
 }
 CONF
 nginx -t && systemctl restart nginx
-certbot certonly --webroot -w /var/www/certbot -d arthurmlopes.systems
+certbot certonly --webroot -w /var/www/certbot -d portfolio.arthurmlopes.systems
 cp portfolio.conf /etc/nginx/conf.d/portfolio.conf   # config final do repositório
 nginx -t && systemctl reload nginx
 ```
 
-O certbot instala um timer de renovação que reutiliza o modo `webroot` (a config final serve o desafio em HTTP, sem redirecionar). Registre o reload do Nginx: `certbot reconfigure --cert-name arthurmlopes.systems --deploy-hook "systemctl reload nginx"`; confira com `certbot renew --dry-run`. Qualquer mudança futura na config do Nginx é aplicada à mão: copiar o arquivo, `nginx -t` e `systemctl reload nginx`.
+O certbot instala um timer de renovação que reutiliza o modo `webroot` (a config final serve o desafio em HTTP, sem redirecionar). Registre o reload do Nginx: `certbot reconfigure --cert-name portfolio.arthurmlopes.systems --deploy-hook "systemctl reload nginx"`; confira com `certbot renew --dry-run`. Qualquer mudança futura na config do Nginx é aplicada à mão: copiar o arquivo, `nginx -t` e `systemctl reload nginx`.
 
 ## 2. Usuário de deploy restrito
 
@@ -57,8 +57,8 @@ Em Settings > Secrets and variables > Actions, crie:
 | Segredo | Valor |
 |---|---|
 | `DEPLOY_SSH_KEY` | conteúdo da chave privada `deploy_key` |
-| `DEPLOY_KNOWN_HOSTS` | saída de `ssh-keyscan -t ed25519 arthurmlopes.systems` (confira a impressão digital com a da VPS) |
-| `DEPLOY_HOST` | `arthurmlopes.systems` |
+| `DEPLOY_KNOWN_HOSTS` | saída de `ssh-keyscan -t ed25519 portfolio.arthurmlopes.systems` (confira a impressão digital com a da VPS) |
+| `DEPLOY_HOST` | `portfolio.arthurmlopes.systems` |
 | `DEPLOY_USER` | `deploy` |
 | `DEPLOY_PATH` | `.` com `rrsync`; sem `rrsync`, `/var/www/portfolio` |
 
@@ -68,16 +68,16 @@ Atenção: o `rsync --delete` apaga tudo que não está em `dist/` dentro do des
 
 ```bash
 npm ci && npm run build
-rsync -az --delete --dry-run -e "ssh -i deploy_key" dist/ deploy@arthurmlopes.systems:./   # confira a lista
-rsync -az --delete -e "ssh -i deploy_key" dist/ deploy@arthurmlopes.systems:./
+rsync -az --delete --dry-run -e "ssh -i deploy_key" dist/ deploy@portfolio.arthurmlopes.systems:./   # confira a lista
+rsync -az --delete -e "ssh -i deploy_key" dist/ deploy@portfolio.arthurmlopes.systems:./
 ```
 
-Valide em `https://arthurmlopes.systems`: certificado, HTTP -> HTTPS, redirect de `/` e ausência de cookie:
+Valide em `https://portfolio.arthurmlopes.systems`: certificado, HTTP -> HTTPS, redirect de `/` e ausência de cookie:
 
 ```bash
-curl -I http://arthurmlopes.systems/pt/
-curl -I -H 'Accept-Language: en-US' https://arthurmlopes.systems/
-curl -I https://arthurmlopes.systems/pt/    # sem Set-Cookie
+curl -I http://portfolio.arthurmlopes.systems/pt/
+curl -I -H 'Accept-Language: en-US' https://portfolio.arthurmlopes.systems/
+curl -I https://portfolio.arthurmlopes.systems/pt/    # sem Set-Cookie
 ```
 
 Só então faça o merge na `main` para ativar o workflow.

@@ -6,7 +6,7 @@ A base do portfólio (change `bootstrap-portfolio-astro`) gera um site estático
 
 ## What Changes
 
-- Servir `dist/` na VPS com Nginx, em HTTPS, no domínio `arthurmlopes.systems`, com redirect HTTP → HTTPS.
+- Servir `dist/` na VPS com Nginx, em HTTPS, no domínio `portfolio.arthurmlopes.systems`, com redirect HTTP → HTTPS.
 - Redirecionar `/` para `/pt/` ou `/en/` conforme o `Accept-Language` do visitante, com PT como fallback (regra no Nginx).
 - Workflow de GitHub Actions: build, `check`, testes e publicação por `rsync` via SSH ao integrar na `main`.
 - Versionar no repositório a configuração do Nginx e o passo a passo de provisionamento da VPS.

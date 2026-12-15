@@ -2,7 +2,7 @@
 
 ## Context
 
-O build é estático (`output: 'static'`, `trailingSlash: 'always'`, `site: https://arthurmlopes.systems`) e `src/pages/index.astro` é só um índice com meta refresh para `/pt/`. O SPEC (`docs/design/SPEC.md`) já define: VPS Hostinger, Nginx servindo `dist/`, redirect da raiz por `Accept-Language` no Nginx, deploy por GitHub Actions + `rsync`. Os testes atuais (`npm run test:all`) sobem o build via Playwright. Premissa: o domínio é `arthurmlopes.systems` (já em `astro.config.mjs`); a VPS já tem acesso SSH e é gerida pelo Arthur.
+O build é estático (`output: 'static'`, `trailingSlash: 'always'`, `site: https://portfolio.arthurmlopes.systems`) e `src/pages/index.astro` é só um índice com meta refresh para `/pt/`. O SPEC (`docs/design/SPEC.md`) já define: VPS Hostinger, Nginx servindo `dist/`, redirect da raiz por `Accept-Language` no Nginx, deploy por GitHub Actions + `rsync`. Os testes atuais (`npm run test:all`) sobem o build via Playwright. Premissa: o domínio é `portfolio.arthurmlopes.systems` (já em `astro.config.mjs`); a VPS já tem acesso SSH e é gerida pelo Arthur.
 
 ## Goals / Non-Goals
 
