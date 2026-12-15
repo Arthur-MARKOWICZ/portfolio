@@ -28,7 +28,10 @@ Textos traduzíveis têm `pt` (obrigatório) e `en` (opcional; sem `en` aparece 
 
 Imagens ficam em `public/img/`. Erros de esquema derrubam o build indicando arquivo e campo.
 
+## Deploy
+
+Nginx na VPS serve `dist/` em `https://portfolio.arthurmlopes.systems`, com redirect de `/` para `/pt/` ou `/en/` pelo `Accept-Language` (PT como fallback). O workflow `.github/workflows/deploy.yml` valida PRs e `main` e publica por `rsync` na `main`. Config e passo a passo em `deploy/` (`deploy/README.md`); `deploy/test-nginx.sh` testa a config com Docker. `src/pages/index.astro` fica como fallback estático (ex.: `npm run preview`).
+
 ## Fora do escopo desta base
 
-Deploy, Nginx, redirect da raiz por `Accept-Language`, Umami e workflow (change `deploy-portfolio-vps`). A raiz `/` é só um índice estático apontando para `/pt/`.
-Referências de design: `docs/design/`.
+Umami/analytics. Referências de design: `docs/design/`.
