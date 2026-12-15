@@ -1,5 +1,6 @@
 ---
-// Raiz provisória: o redirect por Accept-Language fica na change deploy-portfolio-vps (Nginx).
+// Fallback estático da raiz (ex.: `npm run preview`). Em produção o Nginx redireciona `/` por Accept-Language
+// antes de servir este arquivo (deploy/nginx/portfolio.conf).
 ---
 <!doctype html>
 <html lang="pt-BR">
