@@ -1,23 +1,25 @@
-# EXEMPLO editável: texto de exemplo baseado no repositório; revise antes de publicar.
-# Visibilidade "login": só descrição e screenshots, sem links.
-order: 2
+order: 3
 visibility: login
-name: Controle de Gastos
+name: Controle de Gastos (Verbas)
 tagline:
-  pt: Aplicação para registrar e categorizar despesas pessoais.
-  en: Application to record and categorize personal expenses.
+  pt: Controle financeiro pessoal que reserva a renda em verbas antes de decidir o próximo gasto.
+  en: Personal finance app that reserves income into budgets before deciding the next expense.
 status: { pt: com login, en: login required }
 year: 2026
-stack: [Java, Spring Boot, Docker]
+stack: [Java, Spring Boot, PostgreSQL, Next.js, Tauri]
 problem:
-  pt: Exemplo - faltava uma visão simples de para onde o dinheiro do mês estava indo.
-  en: Example - there was no simple view of where the month's money was going.
+  pt: Saber quanto da renda já está comprometido antes de gastar, e não só quanto sobrou no fim do mês.
+  en: Knowing how much of the income is already committed before spending, not just what is left at the end of the month.
 decision:
-  pt: Exemplo - lançamentos por categoria, com valores em BigDecimal e acesso protegido por login.
-  en: Example - entries by category, with BigDecimal amounts and login-protected access.
+  pt: "A renda é dividida em verbas acumuláveis (limites, compromissos fixos e metas), e cada gasto sai de uma verba. API modular em Spring Modulith com PostgreSQL, clientes web (Next.js) e desktop (Tauri). A conta usa JWT e sessões, com autenticação multifator por TOTP: o segredo é cifrado com AES-256-GCM e os códigos de recuperação são guardados só como hash."
+  en: "Income is split into accumulating budgets (limits, fixed commitments and goals), and each expense comes out of a budget. A modular API in Spring Modulith with PostgreSQL, plus web (Next.js) and desktop (Tauri) clients. Accounts use JWT and sessions, with TOTP multi-factor authentication: the secret is encrypted with AES-256-GCM and recovery codes are stored only as hashes."
 result:
-  pt: Exemplo - fechamento mensal em poucos cliques.
-  en: Example - monthly closing in a few clicks.
+  pt: No ar com acesso por login, com visão geral do mês, verbas, histórico e metas. Os prints usam uma conta com dados fictícios.
+  en: Live behind a login, with a monthly overview, budgets, history and goals. The screenshots use an account with fictional data.
 screenshots:
-  - src: /img/placeholder.svg
-    alt: { pt: Captura de tela de exemplo do Controle de Gastos, en: Example screenshot of Controle de Gastos }
+  - src: /img/projetos/controle-de-gastos/visao-geral.png
+    alt: { pt: Visão geral do mês com renda, valor reservado e ritmo das verbas, en: Monthly overview with income, reserved amount and budget pace }
+  - src: /img/projetos/controle-de-gastos/verbas.png
+    alt: { pt: Lista de verbas por tipo com limites, compromissos fixos e progresso, en: List of budgets by type with limits, fixed commitments and progress }
+  - src: /img/projetos/controle-de-gastos/metas.png
+    alt: { pt: Metas de aporte e de acumulação com percentual de progresso, en: Contribution and savings goals with progress percentages }

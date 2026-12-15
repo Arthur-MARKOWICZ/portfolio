@@ -1,0 +1,25 @@
+order: 2
+visibility: public
+name: Controle de Horas
+tagline:
+  pt: Registro de jornada, pausas e banco de horas para uma ou mais empresas.
+  en: Workday, break and time-bank tracking for one or more companies.
+status: { pt: no ar, en: live }
+year: 2026
+stack: [Go, React, TypeScript, PostgreSQL]
+repoUrl: https://github.com/Arthur-MARKOWICZ/Controle-horas
+liveUrl: https://controle-de-horas.arthurmlopes.systems
+problem:
+  pt: Acompanhar entradas, saídas, almoço e o saldo do banco de horas em planilha é manual e fácil de errar.
+  en: Tracking clock-ins, clock-outs, lunch and the time-bank balance in a spreadsheet is manual and error-prone.
+decision:
+  pt: API em Go com net/http e pgx, sem ORM, em camadas (rota, handler, serviço, repositório) sobre PostgreSQL com migrations SQL. Web em React 19 com TypeScript. O sistema calcula o saldo do dia e o banco de horas, e permite importar e exportar (Excel e PDF) e gerir mais de uma empresa.
+  en: A Go API using net/http and pgx, with no ORM, layered (route, handler, service, repository) over PostgreSQL with SQL migrations. React 19 web client with TypeScript. The system computes the daily balance and the time bank, and supports import and export (Excel and PDF) and multiple companies.
+result:
+  pt: No ar na minha VPS, com painel do dia, histórico por período e banco de horas acumulado.
+  en: Live on my VPS, with a daily panel, period history and accumulated time bank.
+screenshots:
+  - src: /img/projetos/controle-de-horas/painel.png
+    alt: { pt: Painel do dia com saída prevista, horas trabalhadas, saldo e banco de horas, en: Daily panel with expected clock-out, worked hours, balance and time bank }
+  - src: /img/projetos/controle-de-horas/historico.png
+    alt: { pt: Histórico de dias trabalhados com totais e saldo por dia, en: History of worked days with totals and daily balance }

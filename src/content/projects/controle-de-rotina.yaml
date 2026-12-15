@@ -1,23 +1,27 @@
-# EXEMPLO editável: texto de exemplo baseado no repositório; revise antes de publicar.
 order: 1
 visibility: public
 name: Controle de Rotina
 tagline:
-  pt: Aplicativo para organizar hábitos e tarefas do dia a dia.
-  en: App to organize daily habits and tasks.
+  pt: Planejador que transforma tarefas, prazos e hábitos em um plano do dia executável.
+  en: Planner that turns tasks, deadlines and habits into an executable daily plan.
 status: { pt: no ar, en: live }
 year: 2026
-stack: [Java, Spring Boot, PostgreSQL]
+stack: [Java, Spring Boot, React, TypeScript, PostgreSQL]
 repoUrl: https://github.com/Arthur-MARKOWICZ/Controle_de_Rotina
+liveUrl: https://rotina.arthurmlopes.systems
 problem:
-  pt: Exemplo - acompanhar a rotina em planilhas e anotações soltas era trabalhoso e fácil de abandonar.
-  en: Example - tracking a routine in spreadsheets and loose notes was tedious and easy to abandon.
+  pt: Listas de tarefas dizem o que fazer, mas não consideram quanto tempo o dia realmente tem, e o planejamento acaba feito à mão.
+  en: To-do lists say what to do, but ignore how much time the day really has, so planning ends up being done by hand.
 decision:
-  pt: Exemplo - API REST simples com regras de negócio isoladas e persistência relacional.
-  en: Example - a simple REST API with isolated business rules and relational persistence.
+  pt: Um motor de planejamento recebe tarefas, estimativas e prazos e propõe um plano de vários dias, que a pessoa aprova ou ajusta. Hábitos disputam a mesma capacidade das tarefas, e a gamificação por XP é leve. O backend é organizado por domínio, em Java 25 e Spring Boot 4, com migrations Flyway.
+  en: A planning engine takes tasks, estimates and deadlines and proposes a multi-day plan that the user approves or adjusts. Habits compete for the same capacity as tasks, and XP gamification is kept light. The backend is organized by domain, in Java 25 and Spring Boot 4, with Flyway migrations.
 result:
-  pt: Exemplo - uso diário próprio e base para evoluir com novas telas.
-  en: Example - daily personal use and a base to grow with new screens.
+  pt: No ar na minha VPS, com plano do dia, hábitos, tarefas, projetos e objetivos funcionando de ponta a ponta.
+  en: Live on my VPS, with the daily plan, habits, tasks, projects and goals working end to end.
 screenshots:
-  - src: /img/placeholder.svg
-    alt: { pt: Captura de tela de exemplo do Controle de Rotina, en: Example screenshot of Controle de Rotina }
+  - src: /img/projetos/controle-de-rotina/plano.png
+    alt: { pt: Plano do dia aprovado, com blocos de tarefas e hábitos ordenados por prioridade, en: Approved daily plan with task and habit blocks ordered by priority }
+  - src: /img/projetos/controle-de-rotina/habitos.png
+    alt: { pt: Lista de hábitos ativos com dias da semana, metas e sequência, en: List of active habits with weekdays, goals and streaks }
+  - src: /img/projetos/controle-de-rotina/tarefas.png
+    alt: { pt: Lista de tarefas da semana com prioridade, prazo e projeto, en: Weekly task list with priority, deadline and project }
