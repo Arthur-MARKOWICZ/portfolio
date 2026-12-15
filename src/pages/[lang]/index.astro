@@ -50,7 +50,10 @@ const tabs = ['projetos', 'livros', 'cursos', 'sobre'] as const;
 
     <section id="sobre" class="panel" aria-labelledby="h-sobre">
       <h2 id="h-sobre">{t.aboutTitle}</h2>
-      <p>{t.about}</p>
+      <div class="about">
+        <img src={site.photo} alt={t.aboutAlt} width="160" height="160" />
+        <p>{t.about}</p>
+      </div>
     </section>
   </div>
 

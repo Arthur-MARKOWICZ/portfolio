@@ -4,9 +4,10 @@ import type { Lang } from '../lib/content';
 export const site = {
   name: 'Arthur Markowicz Lopes',
   github: 'https://github.com/Arthur-MARKOWICZ',
-  linkedin: 'https://www.linkedin.com/in/usuario-exemplo', // TODO: URL real
-  email: 'contato@example.com', // TODO: e-mail real
+  linkedin: 'https://www.linkedin.com/in/arthur-markowicz-lopes/',
+  email: 'arthurlopes25072005@gmail.com',
   cv: '/cv/curriculo-arthur-markowicz.pdf',
+  photo: '/img/arthur.png',
 };
 
 export const ui = {
@@ -26,7 +27,7 @@ export const ui = {
     certificate: 'Certificado', takeaway: 'O que levei disso', seeAll: 'Ver todos os cursos',
     coursesTitle: 'Cursos', coursesHighlights: 'Destaques', coursesAll: 'Lista completa',
     booksIntro: 'O que li e o que levei', review: 'Resenha',
-    aboutTitle: 'Sobre', about: 'Texto de exemplo: apresente aqui sua trajetória, o que você gosta de construir e como trabalha.',
+    aboutTitle: 'Sobre', aboutAlt: 'Foto de Arthur Markowicz Lopes', about: 'Sou estudante de Engenharia de Software na PUC-PR e desenvolvedor full-stack com raiz no back-end. Na Furk.Tech, mantenho e evoluo o sistema principal da empresa. Fora do trabalho, construo e publico meus próprios projetos: APIs em Java e Spring Boot, interfaces em React e serviços em Go, com Docker, PostgreSQL e deploy em uma VPS que eu mesmo administro. Levo segurança a sério, como no login com MFA por TOTP que implementei no meu controle de gastos. Busco uma vaga júnior para aprender com um time e contribuir em produtos reais.',
     noLink: 'Sem link público',
     projTitle: (n: string) => `${n} | ${site.name}`,
   },
@@ -46,7 +47,7 @@ export const ui = {
     certificate: 'Certificate', takeaway: 'What I took from it', seeAll: 'See all courses',
     coursesTitle: 'Courses', coursesHighlights: 'Highlights', coursesAll: 'Full list',
     booksIntro: 'What I read and what I took from it', review: 'Review',
-    aboutTitle: 'About', about: 'Example text: introduce your background, what you like to build and how you work.',
+    aboutTitle: 'About', aboutAlt: 'Photo of Arthur Markowicz Lopes', about: 'I am a Software Engineering student at PUC-PR and a full-stack developer with a back-end core. At Furk.Tech, I maintain and evolve the company\'s main system. Outside work, I build and ship my own projects: APIs in Java and Spring Boot, React interfaces and services in Go, with Docker, PostgreSQL and deploys to a VPS I run myself. I take security seriously, like the TOTP-based MFA login I built for my expense tracker. I am looking for a junior role to learn from a team and contribute to real products.',
     noLink: 'No public link',
     projTitle: (n: string) => `${n} | ${site.name}`,
   },

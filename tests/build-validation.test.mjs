@@ -61,3 +61,14 @@ test('screenshot sem alt falha', () => {
   assert.equal(r.ok, false);
   assert.match(r.out, /alt/);
 });
+
+// shortcut: usa pdftotext (poppler, presente no ubuntu-latest); sem ele o teste é pulado, instale poppler-utils.
+const hasPdftotext = spawnSync('pdftotext', ['-v']).error === undefined;
+test('currículo publicado não tem telefone nem bairro', { skip: !hasPdftotext }, () => {
+  const r = spawnSync('pdftotext', [join(root, 'public/cv/curriculo-arthur-markowicz.pdf'), '-'], { encoding: 'utf8' });
+  assert.equal(r.status, 0);
+  assert.doesNotMatch(r.stdout, /99156|\b41\s*9\d{4}|Campo Comprido|Telefone/i);
+  assert.match(r.stdout, /arthurlopes25072005@gmail\.com/);
+  assert.match(r.stdout, /linkedin\.com\/in\/arthur-markowicz-lopes/);
+  assert.match(r.stdout, /github\.com\/Arthur-MARKOWICZ/);
+});
